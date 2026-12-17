@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>My Tuition Academy | Learn. Practice. Succeed.</title>
+<meta name="description" content="My Tuition Academy - A modern online examination and learning portal.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0b1220;
+  --panel: #121d30;
+  --text: #f5f7ff;
+  --muted: #a2aec2;
+  --blue: #638bff;
+  --cyan: #49d5d0;
+  --border: rgba(255,255,255,.09);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+nav {
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-family: Manrope, sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.logo-icon {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #638bff, #39c9cf);
+  color: #081323;
+  font-size: 21px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.nav-links a:hover { color: white; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 21px;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #638bff, #4d72e9);
+  color: white;
+  font-weight: 700;
+  border: none;
+  transition: .25s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(99,139,255,.25);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+}
+
+.hero {
+  min-height: 620px;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 45px;
+  padding: 75px 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--cyan);
+  background: rgba(73,213,208,.09);
+  padding: 8px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: Manrope, sans-serif;
+  font-size: clamp(40px, 6vw, 65px);
+  line-height: 1.13;
+  letter-spacing: -2.5px;
+  margin-bottom: 23px;
+}
+
+.gradient {
+  background: linear-gradient(100deg, #6b96ff, #51ded1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 510px;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.preview {
+  background: linear-gradient(145deg, #192a44, #101a2b);
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  padding: 25px;
+  box-shadow: 0 30px 90px rgba(0,0,0,.3);
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.preview-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.preview-top small { color: var(--muted); }
+
+.live {
+  color: #54e3b0;
+  font-size: 11px;
+  background: rgba(84,227,176,.1);
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+
+.exam-card {
+  background: #0d1829;
+  border: 1px solid var(--border);
+  padding: 19px;
+  border-radius: 17px;
+  margin-bottom: 13px;
+}
+
+.exam-card h3 { font-size: 17px; margin: 7px 0; }
+.exam-card p { font-size: 12px; color: var(--muted); margin: 0; }
+
+.exam-label {
+  color: #8daaff;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.progress {
+  height: 7px;
+  background: #26344a;
+  border-radius: 20px;
+  margin-top: 15px;
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  width: 68%;
+  background: linear-gradient(90deg, #638bff, #49d5d0);
+  border-radius: 20px;
+}
+
+.preview-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.mini-box {
+  background: rgba(255,255,255,.045);
+  padding: 15px;
+  border-radius: 13px;
+}
+
+.mini-box small { color: var(--muted); font-size: 11px; }
+.mini-box h3 { font-size: 21px; margin-top: 4px; }
+
+section { padding: 80px 0; }
+
+.section-heading {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 45px;
+}
+
+.section-heading h2 {
+  font: 800 35px Manrope, sans-serif;
+  margin-bottom: 12px;
+}
+
+.section-heading p { color: var(--muted); }
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 19px;
+}
+
+.feature {
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  background: var(--panel);
+  transition: .3s;
+}
+
+.feature:hover {
+  transform: translateY(-7px);
+  border-color: rgba(99,139,255,.55);
+}
+
+.feature-icon {
+  width: 49px;
+  height: 49px;
+  display: grid;
+  place-items: center;
+  background: rgba(99,139,255,.13);
+  border-radius: 14px;
+  font-size: 23px;
+  margin-bottom: 18px;
+}
+
+.feature h3 { font-size: 18px; margin-bottom: 9px; }
+.feature p { color: var(--muted); font-size: 14px; }
+
+.portal {
+  background: linear-gradient(135deg, #17294a, #102c38);
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  text-align: center;
+  padding: 55px 25px;
+}
+
+.portal h2 {
+  font: 800 32px Manrope, sans-serif;
+  margin-bottom: 12px;
+}
+
+.portal p {
+  color: #b4c2d5;
+  margin: 0 auto 25px;
+  max-width: 500px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 27px 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media(max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 65px 0;
+  }
+  .hero h1 { font-size: 46px; }
+  .features { grid-template-columns: 1fr 1fr; }
+  .nav-links { gap: 12px; }
+  .nav-links .optional { display: none; }
+}
+
+@media(max-width: 520px) {
+  nav { height: 68px; }
+  .logo { font-size: 15px; }
+  .logo-icon { width: 35px; height: 35px; }
+  .nav-links { font-size: 12px; }
+  .nav-links .btn { padding: 9px 12px; }
+  .hero h1 { font-size: 41px; letter-spacing: -1.7px; }
+  .features { grid-template-columns: 1fr; }
+  section { padding: 60px 0; }
+  .section-heading h2 { font-size: 29px; }
+  .preview { padding: 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="container">
+  <nav>
+    <a href="#" class="logo">
+      <span class="logo-icon">M</span>
+      My Tuition Academy
+    </a>
+
+    <div class="nav-links">
+      <a class="optional" href="#features">Features</a>
+      <a class="optional" href="#about">About</a>
+      <a class="btn" href="#portal">Student Portal ↗</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="container">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">✦ LEARN • PRACTICE • SUCCEED</span>
+
+        <h1>
+          Your journey to
+          <span class="gradient">academic excellence</span>
+          starts here.
+        </h1>
+
+        <p>
+          Welcome to My Tuition Academy, a smarter way to
+          learn, practice and test your knowledge.
+          Prepare for examinations with confidence.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#portal" class="btn">Enter Student Portal →</a>
+          <a href="#features" class="btn btn-outline">Explore Features</a>
+        </div>
+      </div>
+
+      <div class="preview">
+        <div class="preview-top">
+          <div>
+            <small>YOUR LEARNING SPACE</small>
+            <h3>Examination Portal</h3>
+          </div>
+          <span class="live">● ONLINE</span>
+        </div>
+
+        <div class="exam-card">
+          <span class="exam-label">EXAMINATION SYSTEM</span>
+          <h3>Test your knowledge</h3>
+          <p>Attempt your assigned examinations and receive your results.</p>
+          <div class="progress"><span></span></div>
+        </div>
+
+        <div class="preview-footer">
+          <div class="mini-box">
+            <small>EXAM FORMAT</small>
+            <h3>MCQ</h3>
+          </div>
+          <div class="mini-box">
+            <small>RESULTS</small>
+            <h3>Instant</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">OUR FEATURES</span>
+        <h2>Everything in one place.</h2>
+        <p>A dedicated digital environment for examinations and student progress.</p>
+      </div>
+
+      <div class="features">
+        <article class="feature">
+          <div class="feature-icon">📝</div>
+          <h3>Online Examinations</h3>
+          <p>Attempt teacher-assigned MCQ examinations from your device.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">⏱️</div>
+          <h3>Timed Tests</h3>
+          <p>Complete your examination within its assigned time limit.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">🎯</div>
+          <h3>Instant Results</h3>
+          <p>Get your automatically calculated marks after submission.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">📊</div>
+          <h3>Performance Tracking</h3>
+          <p>Review your previous examination results and progress.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">🔒</div>
+          <h3>Exam Security</h3>
+          <p>Browser monitoring and examination violation records.</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">🎓</div>
+          <h3>Student Portal</h3>
+          <p>A personal space for your examinations and learning journey.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">OUR PURPOSE</span>
+        <h2>Learning made smarter.</h2>
+        <p>
+          Our aim is to create an organized and accessible
+          examination experience that encourages students
+          to practise, improve and achieve their goals.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="portal">
+    <div class="container">
+      <div class="portal">
+        <span class="eyebrow">STUDENT ACCESS</span>
+        <h2>Your examination journey awaits.</h2>
+        <p>
+          The student login and examination portal
+          is being prepared. Stay ready for your next test!
+        </p>
+        <span class="btn">Student Portal — Coming Soon</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    © <span id="year"></span> My Tuition Academy.
+    Learn. Practise. Succeed.
+  </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
+
